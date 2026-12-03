@@ -325,16 +325,16 @@ PROPERTIES = {
                     "Opportunity to provide branded winery materials for an immersive Front Desk Welcome Experience throughout the partnership",
                 ]),
                 ("Programming &amp; Events", [
-                    "Exclusive winery partner for Neighbor Night, held every Wednesday of the month, with a by-the-glass and by-the-bottle offering at a featured promotional price",
+                    "Exclusive winery partner for Neighbor Night, held every Tuesday of the month, with a by-the-glass and by-the-bottle offering at a featured promotional price",
                     "Friday Lobby Wine Pours hosted weekly by your winery throughout the month, with preference for a winemaker or principal to be present",
-                    "Featured Winery Dinner: an intimate monthly dinner for 12 to 14 guests in Atelier Alyse, ticketed and marketed by both your winery and Appellation Healdsburg",
                     {"addon": "Yappy Hour: option and preference for your winery to take part, held the first Thursday of every month."},
+                    {"addon": "Featured Winery Dinner: an intimate monthly dinner for 12 to 14 guests in Atelier Alyse, ticketed and marketed by both your winery and Appellation Healdsburg."},
                 ]),
             ],
             "commits": [
                 ("Wine Support", [
                     "Provide 6&ndash;8 cases of wine throughout the partnership (final quantity based on projected hotel occupancy)",
-                    "Offer two featured SKUs at preferred pricing (less than $20/bottle) to support by-the-glass pours at Neighbor Night (every Wednesday). No winery representative is needed to pour",
+                    "Offer two featured SKUs at preferred pricing (less than $20/bottle) to support by-the-glass pours at Neighbor Night (every Tuesday). No winery representative is needed to pour",
                 ]),
                 ("Guest Experience", [
                     "Provide decor and materials that reflect your winery's story to outfit the Front Desk experience; our team will help finalize the plan",
