@@ -194,7 +194,16 @@ LO_2027 = [
         "friday_wine": "2023 Zinfandel",
         "offer": "Two-for-one tasting",
     }),
-    lo_month("March", "Q1", "LangeTwins", "langetwins"),
+    lo_month("March", "Q1", "LangeTwins", "langetwins", details={
+        "website": [link("langetwins.com", "https://www.langetwins.com")],
+        "social": "@langetwins (Instagram)",
+        "logo": [link("Logo and Photos", "https://www.dropbox.com/scl/fo/us7yyhql2tl03kscz1xgx/AHHjPG0cHa3xnz9zGAWbKSs?rlkey=87kvxrkr5ubpx6gdghrchd7c7&st=mq0htgjm&dl=0")],
+        "photos": [link("Logo and Photos", "https://www.dropbox.com/scl/fo/us7yyhql2tl03kscz1xgx/AHHjPG0cHa3xnz9zGAWbKSs?rlkey=87kvxrkr5ubpx6gdghrchd7c7&st=mq0htgjm&dl=0")],
+        "nn_wine": "2022 Barbera, Macotera 09 Vineyard &middot; 2025 Gr&uuml;ner Veltliner, North River Vineyard &middot; 2020 Cabernet Sauvignon, Railroad Vineyard. A LangeTwins representative pours tastes every Sunday and Monday, with 25% off LangeTwins wines on Neighbor Nights",
+        "friday_wine": "2020 Cabernet Sauvignon, Railroad Vineyard",
+        "offer": "Complimentary tasting for two at the LangeTwins Tasting Room, Friday and Saturday, 12 to 4 pm ($20 per person value)",
+        "bio": "LangeTwins is a fifth-generation, family-owned and operated company located in Lodi, California. Named after identical twins, Brad and Randall, LangeTwins is committed to cultivating a lasting impact by ensuring our farm, our communities, and the agricultural way of life thrive. We craft our own high-quality, estate-grown, and certified sustainable wines that are authentic representations of the vineyards we&rsquo;ve worked so hard to preserve for generations to come.",
+    }),
     lo_month("April", "Q2", "Intercoastal Vineyards", "intercoastal",
              prog("Quarterly Wine Dinner", "Q2 Terre Rouge &middot; <span class=\"tbd-text\">date pending</span>"),
              details={
