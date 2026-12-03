@@ -177,12 +177,12 @@ def lo_month(month, quarter, winery, slug, *extra, status=CONFIRMED, season=None
 LO_2027 = [
     lo_month("January", "Q1", "Mikami Vineyards", "mikami", season="Slow Season", details={
         "website": [link("mikamivineyards.com", "https://www.mikamivineyards.com")],
-        "social": "@mikamivineyards (Instagram, Facebook)",
-        "logo": [link("Logo Assets", "https://drive.google.com/drive/folders/1DaDVUCWKejhj5ZpRA7olzbzV4caUwJ2C?usp=drive_link")],
-        "photos": [link("Marketing Photos", "https://drive.google.com/drive/folders/1DaDVUCWKejhj5ZpRA7olzbzV4caUwJ2C?usp=drive_link")],
-        "nn_wine": "2024 Zinfandel &middot; 2024 GSM Red Blend (Grenache, Syrah, Mourv&egrave;dre)",
-        "friday_wine": "2024 Petite Sirah",
-        "offer": "20% off all purchases (no tasting room)",
+        "social": "@mikamivineyards (Instagram)",
+        "logo": [link("Logo Assets", "https://drive.google.com/drive/folders/1DaDVUCWKejhj5ZpRA7olzbzV4caUwJ2C?usp=sharing")],
+        "photos": [link("Marketing Photos", "https://drive.google.com/drive/folders/1DaDVUCWKejhj5ZpRA7olzbzV4caUwJ2C?usp=sharing")],
+        "nn_wine": "2024 GSM Red Blend (Grenache, Syrah, Mourv&egrave;dre), Estate Grown &middot; 2024 Zinfandel &middot; 2025 Grenache Ros&eacute;. A Mikami representative pours tastes every Sunday and Monday, with 25% off wine purchases on Neighbor Nights",
+        "friday_wine": "2024 Zinfandel (Estate Grown)",
+        "offer": "20% off all sales (no tasting room)",
         "bio": "In 1895 my grandfather journeyed to America, settling in Lodi where he developed a passion for grape growing. Now in our second century and 3rd generation of farming, Mikami Vineyards produces single vineyard, handcrafted wines from the premier blocks of the family vineyard estate. This wine is a tribute to my father who for over 40 years managed our 15-acre vineyard by hand, but never saw the release of these wines. Mikami Vineyards is committed to sustainable farming practices and producing a refined, balanced style of wine. Thank you for supporting our family winery.",
     }),
     lo_month("February", "Q1", "Block 21 Winery", "block-21", details={
