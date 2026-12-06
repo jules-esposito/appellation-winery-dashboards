@@ -115,6 +115,10 @@ def month_card(prop, sched, m):
             f'<div class="wd-field"><span class="wd-key">{labels["nn_wine"]}</span>{d.get("nn_wine") or PENDING_SUB}</div>',
             f'<div class="wd-field"><span class="wd-key">{labels["friday_wine"]}</span>{d.get("friday_wine") or PENDING_SUB}</div>',
         ]
+        if d.get("nn_notes"):
+            fields.append(f'<div class="wd-field"><span class="wd-key">Neighbor Night Plan</span>{d["nn_notes"]}</div>')
+        if d.get("friday_notes"):
+            fields.append(f'<div class="wd-field"><span class="wd-key">Friday Pour Plan</span>{d["friday_notes"]}</div>')
         if d.get("offer"):
             fields.append(f'<div class="wd-field"><span class="wd-key">Guest Tasting Offer</span>{d["offer"]}</div>')
         yappy = ""
