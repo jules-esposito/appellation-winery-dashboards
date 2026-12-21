@@ -65,6 +65,9 @@ HB_2027 = [
              website=[link("brandongregorywines.com", "https://www.brandongregorywines.com")],
              details={
                  "social": "@brandongregorywines (Instagram, Facebook)",
+                 "welcome": "2023 Cabernet Sauvignon &middot; Drop-off by 4/23 &middot; Quantity <span class=\"tbd-text\">TBC</span>",
+                 "btg": "2023 Merlot ($95 retail) at $20/bottle <span class=\"tbd-text\">&middot; Open question: Brandon asked what we'd charge by the glass and how many cases</span>",
+                 "friday_notes": "5/7 and 5/14 with Brandon or Gregory &middot; 5/21 and 5/28 with Dax Cargill",
                  "logo": "Coming by email",
                  "photos": "Coming by email",
                  "offer": "One tasting fee waived with each one purchased. Each paid tasting fee is waived with each 3-bottle purchase of red wines. The tasting takes place on the Brookshire Vineyard estate in Knights Valley with charcuterie. Allow 90 minutes, by appointment only.",
