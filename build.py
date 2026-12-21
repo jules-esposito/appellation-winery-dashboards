@@ -117,6 +117,8 @@ def month_card(prop, sched, m):
         ]
         if d.get("btg"):
             fields.append(f'<div class="wd-field"><span class="wd-key">Folia By the Glass</span>{d["btg"]}</div>')
+        if d.get("dinner"):
+            fields.append(f'<div class="wd-field"><span class="wd-key">Wine Dinner</span>{d["dinner"]}</div>')
         if d.get("nn_notes"):
             fields.append(f'<div class="wd-field"><span class="wd-key">Neighbor Night Plan</span>{d["nn_notes"]}</div>')
         if d.get("friday_notes"):

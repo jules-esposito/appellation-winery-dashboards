@@ -35,12 +35,14 @@ def hb_month(month, quarter, winery, slug, yappy, *extra, status=CONFIRMED, webs
 
 HB_2027 = [
     hb_month("January", "Q1", "Innumero Wines", "innumero", "January 7",
+             prog("Quarterly Wine Dinner", "Q1 Innumero &middot; Thursday, January 28 &middot; Locked"),
              website=[link("innumerowines.com", "https://www.innumerowines.com")],
              note="Smaller production",
              details={
                  "social": "@innumerowines (Instagram)",
                  "friday_wine": "2024 Little Boot Vineyard Pinot Noir &middot; 4 cases, drop-off by 12/30",
                  "btg": "2022 Norstar Pinot Noir &middot; 3 cases at $20/bottle, invoiced separately",
+                 "dinner": "Thursday, January 28 &middot; Locked &middot; Four courses:<br>1. 2024 Sauvignon Blanc<br>2. 2024 Bootlegger's Hill and 2025 Lancel Creek Chardonnays, side by side<br>3. 2023 Little Boot and 2024 Bootlegger's Hill Pinot Noirs, side by side<br>4. 2025 Lancel Creek Pinot Noir",
                  "logo": [link("Logo Assets", "https://drive.google.com/drive/folders/1yuIVGTj4ilxUy97SNZmYaiRWcjNOD6PV")],
                  "photos": [link("Marketing Photos", "https://drive.google.com/drive/folders/15RsVfg8DFXzE0R2h1IHSixLWO4hPqECz")],
                  "offer": "Complimentary private tastings onsite at Appellation Healdsburg with proprietors Brian and Sheree Thornsberry. Limited to 8 guests; fees may apply for larger parties. Current releases alongside select library Chardonnay and Pinot Noir from the Russian River Valley, paired with local artisan cheeses, charcuterie and seasonal bites.",
@@ -105,7 +107,7 @@ HB_2027 = [
 ]
 
 HB_2027_DINNERS = [
-    {"q": "Q1", "winery": None, "status": TBD, "label": "To be scheduled"},
+    {"q": "Q1", "winery": "Innumero Wines", "status": CONFIRMED, "label": "Thursday, January 28"},
     {"q": "Q2", "winery": "CIRQ | CHEV", "status": CONFIRMED, "label": "April"},
     {"q": "Q3", "winery": "Bricoleur Vineyards", "status": PENDING, "label": "August &middot; Pending"},
     {"q": "Q4", "winery": "Grail by Dan Kosta", "status": PENDING, "label": "December &middot; Pending"},
