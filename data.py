@@ -22,14 +22,14 @@ def prog(title, text, status=CONFIRMED):
 HB_NN = prog("Neighbor Night", "Wednesdays, weekly")
 
 
-def hb_month(month, quarter, winery, slug, yappy, *extra, status=CONFIRMED, website=None, note=None):
+def hb_month(month, quarter, winery, slug, yappy, *extra, status=CONFIRMED, website=None, note=None, details=None):
     programs = [prog("Yappy Hour", yappy), HB_NN, *extra]
     if note:
         programs.append(prog("Note", note, TBD))
     return {
         "month": month, "quarter": quarter, "winery": winery, "slug": slug,
         "status": status, "programs": programs,
-        "details": {"website": website or []},
+        "details": {"website": website or [], **(details or {})},
     }
 
 
@@ -44,11 +44,29 @@ HB_2027 = [
     hb_month("April", "Q2", "CIRQ | CHEV", "michael-browne", "April 1",
              prog("Quarterly Wine Dinner", "Q2 CIRQ | CHEV &middot; <span class=\"tbd-text\">date pending</span>"),
              website=[link("cirq.com", "https://cirq.com"), link("chevwines.com", "https://chevwines.com")]),
-    hb_month("May", "Q2", "Brandon Gregory", "brandon-gregory", "May 6"),
+    hb_month("May", "Q2", "Brandon Gregory Estate", "brandon-gregory", "May 6",
+             website=[link("brandongregorywines.com", "https://www.brandongregorywines.com")],
+             details={
+                 "social": "@brandongregorywines (Instagram, Facebook)",
+                 "logo": "Coming by email",
+                 "photos": "Coming by email",
+                 "offer": "One tasting fee waived with each one purchased. Each paid tasting fee is waived with each 3-bottle purchase of red wines. The tasting takes place on the Brookshire Vineyard estate in Knights Valley with charcuterie. Allow 90 minutes, by appointment only.",
+                 "yappy": ("yes", "Yappy Hour: Yes, participating"),
+                 "bio": "Brandon Gregory Estate is a family-owned winery founded in 2019 by Brandon Muller and Gregory Roberts. Rooted in the distinctive wine-growing regions of Knights Valley and St. Helena, the estate is dedicated to producing small-lot, estate-driven wines that express the character and individuality of their vineyards. Working alongside acclaimed winemaker Julien Fayard, Brandon and Gregory combine a deep appreciation for the land with a thoughtful approach to winemaking, crafting wines defined by elegance, balance, and a true sense of place.",
+             }),
     hb_month("June", "Q2", "Jackson Family Wines", "stonestreet", "June 3"),
     hb_month("July", "Q3", "The Setting Wines", "the-setting", "July 1"),
     hb_month("August", "Q3", "Bricoleur Vineyards", "bricoleur", "August 5",
-             prog("Quarterly Wine Dinner", "Q3 Bricoleur &middot; <span class=\"tbd-text\">pending confirmation</span>", PENDING)),
+             prog("Quarterly Wine Dinner", "Q3 Bricoleur &middot; <span class=\"tbd-text\">pending confirmation</span>", PENDING),
+             website=[link("bricoleurvineyards.com", "https://bricoleurvineyards.com")],
+             details={
+                 "social": "@bricoleurvineyards",
+                 "logo": [link("Logo Assets", "https://drive.google.com/drive/folders/1QMPJ92WrNMOj12Z5qYSsULfxHIf1bEpm?usp=drive_link")],
+                 "photos": [link("Marketing Photos", "https://drive.google.com/drive/folders/1QMPJ92WrNMOj12Z5qYSsULfxHIf1bEpm?usp=drive_link")],
+                 "offer": "Bricoleur Vineyards x Appellation partner discount: 25% off Bricoleur Vineyards tastings",
+                 "yappy": ("yes", "Yappy Hour: Yes, participating"),
+                 "bio": "Rooted in Sonoma County, Bricoleur Vineyards is a family-owned, multigenerational estate where exceptional wine, farm to table cuisine, and genuine hospitality meet. Since opening in Windsor in 2020, the estate has earned national recognition, including a feature on the TODAY Show and a spot on USA Today's list of the 10 Best New Wineries in the country. Bricoleur is made for gathering. Whether you're settling in for a picnic on the lawn or sitting down to a chef's table dinner, every experience is designed to feel unhurried and genuinely welcoming. Culinary classes, wine paired dinners, garden tours, and a full calendar of seasonal events mean there is always a reason to come back.",
+             }),
     hb_month("September", "Q3", "Mauritson Wines", "mauritson", "September 2",
              note="Project Zin"),
     hb_month("October", "Q4", "Knights Bridge Winery", "knights-bridge", "October 7",
@@ -56,7 +74,15 @@ HB_2027 = [
     hb_month("November", "Q4", "Dutcher Crossing Winery", "dutcher-crossing", "November 4"),
     hb_month("December", "Q4", "Grail by Dan Kosta", "kosta", "December 2",
              prog("Quarterly Wine Dinner", "Q4 Grail by Dan Kosta &middot; <span class=\"tbd-text\">pending confirmation</span>", PENDING),
-             website=[link("grailbydankosta.com", "https://grailbydankosta.com")]),
+             website=[link("grailbydankosta.com", "https://www.grailbydankosta.com")],
+             details={
+                 "social": "@dankostawines",
+                 "logo": [link("Logo Assets", "https://www.dropbox.com/scl/fi/a0k1rywtpcum9rg0amkts/GRAIL-BY-DAN-KOSTA-transparentbg.png?rlkey=7iocolu6h09t6o3vir0l2r239&st=gumw9f2s&dl=0")],
+                 "photos": [link("Marketing Photos", "https://www.dropbox.com/scl/fo/e5d9f8ctgo2n724trw5jq/AE6au3zDJWoym2cCLQsvYHI?rlkey=5335ryt3w3jbrk2tqcc8v8vzl&st=5ksnqq7i&dl=0")],
+                 "offer": "2-for-1 Grail wine tasting at Dan Kosta Wines in Healdsburg",
+                 "yappy": ("yes", "Yappy Hour: Yes, participating"),
+                 "bio": "Grail by Dan Kosta is a quest for exceptional Pinot Noir and Chardonnay, guided by Dan's reputation for producing world-class quality. Success has not happened overnight, but rather through many seasons of working with the elusive grape, understanding the nuances of terroir, and cultivating relationships that lead us to the pinnacle enjoyment of not only the wine, but also the people and the process. After many years of preparation, we are ready to share these timeless bottles with you.",
+             }),
 ]
 
 HB_2027_DINNERS = [
