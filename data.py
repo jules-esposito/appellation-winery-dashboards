@@ -74,7 +74,7 @@ HB_2027 = [
                  "yappy": ("yes", "Yappy Hour: Yes, participating"),
                  "bio": "Brandon Gregory Estate is a family-owned winery founded in 2019 by Brandon Muller and Gregory Roberts. Rooted in the distinctive wine-growing regions of Knights Valley and St. Helena, the estate is dedicated to producing small-lot, estate-driven wines that express the character and individuality of their vineyards. Working alongside acclaimed winemaker Julien Fayard, Brandon and Gregory combine a deep appreciation for the land with a thoughtful approach to winemaking, crafting wines defined by elegance, balance, and a true sense of place.",
              }),
-    hb_month("June", "Q2", "Jackson Family Wines", "stonestreet", "June 3"),
+    hb_month("June", "Q2", "Hartford Court", "hartford-court", "June 3"),
     hb_month("July", "Q3", "Silver Oak", "silver-oak", "July 1",
              website=[link("silveroak.com", "https://silveroak.com")]),
     hb_month("August", "Q3", "Bricoleur Vineyards", "bricoleur", "August 5",
