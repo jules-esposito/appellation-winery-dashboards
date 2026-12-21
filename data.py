@@ -36,7 +36,15 @@ def hb_month(month, quarter, winery, slug, yappy, *extra, status=CONFIRMED, webs
 HB_2027 = [
     hb_month("January", "Q1", "Innumero Wines", "innumero", "January 7",
              website=[link("innumerowines.com", "https://www.innumerowines.com")],
-             note="Smaller production"),
+             note="Smaller production",
+             details={
+                 "social": "@innumerowines (Instagram)",
+                 "logo": [link("Logo Assets", "https://drive.google.com/drive/folders/1yuIVGTj4ilxUy97SNZmYaiRWcjNOD6PV")],
+                 "photos": [link("Marketing Photos", "https://drive.google.com/drive/folders/15RsVfg8DFXzE0R2h1IHSixLWO4hPqECz")],
+                 "offer": "Complimentary private tastings onsite at Appellation Healdsburg with proprietors Brian and Sheree Thornsberry. Limited to 8 guests; fees may apply for larger parties. Current releases alongside select library Chardonnay and Pinot Noir from the Russian River Valley, paired with local artisan cheeses, charcuterie and seasonal bites.",
+                 "yappy": ("yes", "Yappy Hour: Yes, participating"),
+                 "bio": "First fueled by their passion as grand consumers, Brian and Sheree began Innumero Wines on the premise that exceptional wines are made with minimal intervention and as true expressions of the vineyards and varietals they source. Prior to Innumero, Sheree and Brian followed the familiar rhythms of family and corporate life in St. Louis. In 2020 Innumero Wines became a vessel for something deeper: a refocus on reinvention, risk taking, and building. They partnered with winemaker Ashley Herzberg, whose artistry mirrored their own reverence for authenticity, and together began crafting wines that honor the nuances of place, vintage, varietal, and clonal selection. Operating without a traditional estate, Brian and Sheree prefer intimacy over grandeur. They host tastings in homes, know their Allocation List Members by name, and treat every bottle as a bridge between people. They believe that lean can be luminous, and that passion, when poured into the right vessel, becomes irresistible. Under their guidance, Innumero has developed a portfolio of single-vineyard, single-clone, critically acclaimed wines. Their greatest joy as owners is being able to grace the tables of Innumero&rsquo;s Allocation List Members with special bottles that reflect a sense of place, and their passion for quality. Brian and Sheree reside in Santa Rosa, California and have four children: Jack, Madison, Aubrey, and Wilson. Bella, their Golden Retriever, rounds out the family.",
+             }),
     hb_month("February", "Q1", "Red Stitch", "red-stitch", "February 4",
              website=[link("redstitchwine.com", "https://www.redstitchwine.com")]),
     hb_month("March", "Q1", "Marine Layer Wines", "marine-layer", "March 4",
