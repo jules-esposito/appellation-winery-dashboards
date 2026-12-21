@@ -39,6 +39,8 @@ HB_2027 = [
              note="Smaller production",
              details={
                  "social": "@innumerowines (Instagram)",
+                 "friday_wine": "2024 Little Boot Vineyard Pinot Noir &middot; 4 cases, drop-off by 12/30",
+                 "btg": "2022 Norstar Pinot Noir &middot; 3 cases at $20/bottle, invoiced separately",
                  "logo": [link("Logo Assets", "https://drive.google.com/drive/folders/1yuIVGTj4ilxUy97SNZmYaiRWcjNOD6PV")],
                  "photos": [link("Marketing Photos", "https://drive.google.com/drive/folders/15RsVfg8DFXzE0R2h1IHSixLWO4hPqECz")],
                  "offer": "Complimentary private tastings onsite at Appellation Healdsburg with proprietors Brian and Sheree Thornsberry. Limited to 8 guests; fees may apply for larger parties. Current releases alongside select library Chardonnay and Pinot Noir from the Russian River Valley, paired with local artisan cheeses, charcuterie and seasonal bites.",
