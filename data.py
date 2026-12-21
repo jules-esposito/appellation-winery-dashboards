@@ -252,7 +252,7 @@ LO_2027 = [
         "bio": "Acquiesce Winery is California's only estate dedicated exclusively to Rh&ocirc;ne-style white and ros&eacute; wines. Founded by award-winning winemaker Sue Tipton, honored as Best Woman Winemaker 2022, our small-lot, estate-grown wines have earned accolades such as Double Gold, Best of Class, and Best of California.",
     }),
     lo_month("August", "Q3", "Perlegos Family Wine Co.", "perlegos",
-             prog("Quarterly Wine Dinner", "Q3 Perlegos &middot; <span class=\"tbd-text\">date pending</span>"),
+             prog("Quarterly Wine Dinner", "Q3 Perlegos &middot; August 19"),
              season="Harvest", details={
         "website": [link("perlegoswine.com", "https://www.perlegoswine.com")],
         "social": "@perlegos_wine (Instagram) &middot; @perlegoswine (Facebook)",
@@ -289,7 +289,7 @@ LO_2027 = [
     lo_month("November", "Q4", "Heleje Wine Co.", "heleje", season="Holidays",
              note="Submission form due December 10"),
     lo_month("December", "Q4", None, None,
-             prog("Quarterly Wine Dinner", "Q4 Harney Lane &middot; <span class=\"tbd-text\">date pending</span>")),
+             prog("Quarterly Wine Dinner", "Q4 Harney Lane &middot; Wednesday, December 8")),
 ]
 
 LO_2027_DINNERS = [
