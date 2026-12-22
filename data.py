@@ -23,7 +23,7 @@ HB_NN = prog("Neighbor Night", "Wednesdays, weekly")
 
 
 def hb_month(month, quarter, winery, slug, yappy, *extra, status=CONFIRMED, website=None, note=None, details=None):
-    programs = [prog("Yappy Hour", yappy), HB_NN, *extra]
+    programs = [prog("Yappy Hour", yappy, PENDING if PENDING_YAPPY_HOST in yappy else CONFIRMED), HB_NN, *extra]
     if note:
         programs.append(prog("Note", note, TBD))
     return {
@@ -31,6 +31,9 @@ def hb_month(month, quarter, winery, slug, yappy, *extra, status=CONFIRMED, webs
         "status": status, "programs": programs,
         "details": {"website": website or [], **(details or {})},
     }
+
+
+PENDING_YAPPY_HOST = "<span class=\"tbd-text\">host pending confirmation</span>"
 
 
 HB_2027 = [
@@ -56,11 +59,28 @@ HB_2027 = [
                  "btg": "Nick proposed the Alexander Valley Cabernet &middot; $60 wholesale <span class=\"tbd-text\">(TBC)</span>",
                  "dinner": "Wednesday, February 10 &middot; Locked<br>In the Atelier, intimate and ticketed.<br>$225 to $250 per guest discussed; final price <span class=\"tbd-text\">TBC (decision 2)</span>.<br>Wines <span class=\"tbd-text\">TBC</span>.",
              }),
-    hb_month("March", "Q1", "Marine Layer Wines", "marine-layer", "March 4",
-             note="Pigs and Pinot"),
+    hb_month("March", "Q1", "Marine Layer Wines", "marine-layer", "March 4 &middot; " + PENDING_YAPPY_HOST,
+             note="Pigs and Pinot",
+             website=[link("marinelayerwines.com", "https://www.marinelayerwines.com")],
+             details={
+                 "social": "@marinelayerwines",
+                 "logo": [link("Logo and Photos", "https://www.dropbox.com/scl/fo/5e34yg0xou295pcrbemi9/AGxwKPd4S9t8AdjoecXiFug?rlkey=to86wreh4dw5a0qkntphxwwqt&st=1q4llftf&dl=0")],
+                 "photos": [link("Logo and Photos", "https://www.dropbox.com/scl/fo/5e34yg0xou295pcrbemi9/AGxwKPd4S9t8AdjoecXiFug?rlkey=to86wreh4dw5a0qkntphxwwqt&st=1q4llftf&dl=0")],
+                 "wines": "2024 ARIES Chardonnay &middot; 2024 LYRA Pinot Noir <span class=\"tbd-text\">(placement TBC)</span>",
+                 "yappy": ("maybe", "Yappy Hour: Maybe another time"),
+                 "bio": "Marine Layer Wines is a longtime dream of visionary Baron Ziegler. Through years of working with friend and winemaker Rob Fischer at Banshee Wines, Baron knew that Rob would be the perfect guy to help make his dream a reality. Together, their vision of creating a Sonoma Coast-focused brand, exclusively sourced from only the best vineyards in the region, came to life.</p><p>We are driven by discovery, precision and creativity. With an artisanal approach to winemaking, we craft wines that are both elegant and approachable. Sustainable farming, heritage clones, hand-harvesting, and an obsession for quality guide our path.</p><p>The distinctive name, &ldquo;Marine Layer,&rdquo; pays homage to the thick blanket of fog that pours in from the Pacific along the Sonoma Coast. Known for cooler temperatures and extreme conditions, growing grapes in this region is undoubtedly challenging, yet the most rewarding. Longer hang-time for the grapes results in nuanced flavors, bright acidity, and balance.",
+             }),
     hb_month("April", "Q2", "CIRQ | CHEV", "michael-browne", "April 1",
              prog("Quarterly Wine Dinner", "Q2 CIRQ | CHEV &middot; <span class=\"tbd-text\">date pending</span>"),
-             website=[link("cirq.com", "https://cirq.com"), link("chevwines.com", "https://chevwines.com")]),
+             website=[link("cirq.com", "https://cirq.com"), link("chevwines.com", "https://chevwines.com")],
+             details={
+                 "social": "@cirqestate &middot; @chev_wines",
+                 "logo": [link("Logo Assets", "https://drive.google.com/drive/folders/1owou_RFwIf0UKWmfSRtQzbKIdI9vx51k?usp=sharing")],
+                 "photos": [link("Marketing Photos", "https://drive.google.com/drive/folders/15SUElfVo-wvY3KhLVoPEzO--ls9ZzQ40?usp=sharing")],
+                 "offer": "Complimentary Private Estate Experience: a 90-minute guided tour and seated tasting at CIRQ | CHEV Estate, featuring CIRQ and CHEV wines and a special library pour. One complimentary tasting for parties of up to four guests, two for parties of six to eight. Advance reservations are required.",
+                 "yappy": ("yes", "Yappy Hour: Yes, participating"),
+                 "bio": "Perched atop a private hilltop in the Russian River Valley, CIRQ | CHEV Estate by Sarah and Michael Browne brings together exceptional wines, genuine hospitality, and meaningful moments. Guests are welcomed by appointment for intimate tasting experiences that celebrate craftsmanship, storytelling, and a true sense of place.</p><p>Renowned vintner and Kosta Browne co-founder Michael Browne launched CIRQ in 2009, drawing inspiration from his childhood as a circus performer, where discipline, balance, and artistry became lifelong influences. CHEV followed as a tribute to timeless craftsmanship, reflecting Michael&rsquo;s admiration for artisans who transform the raw into something extraordinary through patience, precision, and skill.</p><p>Together, Sarah and Michael, along with their dedicated team, have created a destination where every detail is intentional, from the wines in the glass to the warmth of the hospitality. Every visit is designed to foster authentic connections and create meaningful moments that guests will remember.",
+             }),
     hb_month("May", "Q2", "Brandon Gregory Estate", "brandon-gregory", "May 6",
              website=[link("brandongregorywines.com", "https://www.brandongregorywines.com")],
              details={
@@ -74,7 +94,16 @@ HB_2027 = [
                  "yappy": ("yes", "Yappy Hour: Yes, participating"),
                  "bio": "Brandon Gregory Estate is a family-owned winery founded in 2019 by Brandon Muller and Gregory Roberts. Rooted in the distinctive wine-growing regions of Knights Valley and St. Helena, the estate is dedicated to producing small-lot, estate-driven wines that express the character and individuality of their vineyards. Working alongside acclaimed winemaker Julien Fayard, Brandon and Gregory combine a deep appreciation for the land with a thoughtful approach to winemaking, crafting wines defined by elegance, balance, and a true sense of place.",
              }),
-    hb_month("June", "Q2", "Hartford Court", "hartford-court", "June 3"),
+    hb_month("June", "Q2", "Hartford Court", "hartford-court", "June 3",
+             website=[link("hartfordwines.com", "https://www.hartfordwines.com")],
+             details={
+                 "social": "@hartfordfamilywinery (Instagram)",
+                 "logo": [link("Logo Assets (WeTransfer)", "https://we.tl/t-WYTp5bD232aDgJaz")],
+                 "photos": [link("Instagram", "https://www.instagram.com/hartfordfamilywinery/")],
+                 "wines": "Russian River Valley Ros&eacute; &middot; Land&rsquo;s Edge Pinot Noir <span class=\"tbd-text\">(placement TBC)</span>",
+                 "yappy": ("yes", "Yappy Hour: Yes, participating"),
+                 "bio": "Hartford Family Winery was founded in 1994 by Don and Jennifer Hartford, a reflection of their admiration for the wines, the people, and the exceptional vineyards near their Russian River Valley home. Led by acclaimed winemaker Jeff Stewart, our team has a singular focus: craft delicious still and sparkling wines with loads of personality. Often, this means choosing vineyards in the most difficult locations (steep slopes, windy bluffs or foggy valleys) where yields are low but the fruit is intensely flavored. We take the risk that, in some vintages, the adversity the vines face will be so extreme that we may not be able to make a wine from that site, but the reward of a more complex, exciting, and dynamic wine in the years we can is too good to pass up. You see, &ldquo;character through adversity&rdquo; doesn&rsquo;t just apply to people; challenging growing conditions stress the vines to deliver high-personality wines.",
+             }),
     hb_month("July", "Q3", "Silver Oak", "silver-oak", "July 1",
              website=[link("silveroak.com", "https://silveroak.com")]),
     hb_month("August", "Q3", "Bricoleur Vineyards", "bricoleur", "August 5",
@@ -131,7 +160,6 @@ HB_2027_DINNERS = [
     {"q": "Q4", "winery": "Grail by Dan Kosta", "status": PENDING, "label": "December &middot; Pending"},
 ]
 
-PENDING_YAPPY_HOST = "<span class=\"tbd-text\">host pending confirmation</span>"
 
 HB_2026 = [
     {
@@ -254,11 +282,12 @@ LO_2027 = [
     lo_month("February", "Q1", "Block 21 Winery", "block-21", details={
         "website": [link("block21winery.com", "https://block21winery.com")],
         "social": "@block21winery (Instagram) &middot; Block 21 Winery (Facebook)",
-        "logo": [link("ClickUp Files (8)", "https://app.clickup.com/t/86bcztdcm")],
-        "photos": [link("ClickUp Files (8)", "https://app.clickup.com/t/86bcztdcm")],
+        "logo": [link("ClickUp Files (9)", "https://app.clickup.com/t/86bcztdcm")],
+        "photos": [link("ClickUp Files (9)", "https://app.clickup.com/t/86bcztdcm")],
         "nn_wine": "2025 Ros&eacute; &middot; Laurema Sparkling &middot; Cabernet Sauvignon",
         "nn_notes": "A Block 21 representative pours tastes of the by-the-glass wines Sunday and Monday nights",
         "friday_wine": "2023 Zinfandel",
+        "friday_notes": "Confirmed for Fridays 2/5, 2/12, 2/19 and 2/26",
         "offer": "Two-for-one tasting",
         "bio": "We are sixth generation farmers on this 21 thousand block of Davis Road. We are passionate about growing premium wine grapes and crafting delicious wines.",
     }),
@@ -270,6 +299,7 @@ LO_2027 = [
         "nn_wine": "2022 Barbera, Macotera 09 Vineyard &middot; 2025 Gr&uuml;ner Veltliner, North River Vineyard &middot; 2020 Cabernet Sauvignon, Railroad Vineyard",
         "nn_notes": "A LangeTwins representative pours tastes every Sunday and Monday, with 25% off LangeTwins wines on Neighbor Nights",
         "friday_wine": "2020 Cabernet Sauvignon, Railroad Vineyard",
+        "friday_notes": "Fridays 3/5, 3/12, 3/19 and 3/26",
         "offer": "Complimentary tasting for two at the LangeTwins Tasting Room, Friday and Saturday, 12 to 4 pm ($20 per person value)",
         "bio": "LangeTwins is a fifth-generation, family-owned and operated company located in Lodi, California. Named after identical twins, Brad and Randall, LangeTwins is committed to cultivating a lasting impact by ensuring our farm, our communities, and the agricultural way of life thrive. We craft our own high-quality, estate-grown, and certified sustainable wines that are authentic representations of the vineyards we&rsquo;ve worked so hard to preserve for generations to come.",
     }),
@@ -283,6 +313,7 @@ LO_2027 = [
         "nn_wine": "2022 Proprietary Red Blend &middot; 2025 Pinot Grigio",
         "nn_notes": "An Intercoastal representative pours tastes of the three by-the-glass wines Sunday and Monday nights",
         "friday_wine": "in love 2025 Blanc de Blancs",
+        "friday_notes": "Fridays 4/2, 4/9, 4/16, 4/23 and 4/30",
         "offer": "Two-for-one tasting",
         "bio": "As farmers, our passion begins in the field farming the land. We are dedicated to the production of amazing wine produced from the highest quality of hand-picked fruit and sustainably certified through Lodi Rules. Producing premium, award winning wines from Napa Valley, Lodi and Clarksburg, we are Ambassadors of California's finest. The curves of the waterways along our vineyards inspired the design of our signature \"S\" logo and artistically represents our family name, Spaletta. Inspired to capture the experience and significance of each moment in time, our trade-marked slogan \"Embrace Every Moment\" is printed on each bottle and exemplifies our passion for life.",
     }),
@@ -326,6 +357,7 @@ LO_2027 = [
         "nn_wine": "2024 Stampede Vineyard Zinfandel &middot; 2025 Assyrtiko &middot; 2024 Cinsault",
         "nn_notes": "Jeff or John Perlegos joins every Sunday and Monday to talk with guests and offer complimentary tastes",
         "friday_wine": "2024 Cinsault",
+        "friday_notes": "Fridays 8/13 and 8/20",
         "offer": "Complimentary tasting, by appointment",
         "bio": "Growing up in the central valley of California, we've inherited a sense of pride from our Greek parents and have continued to farm vineyards and make wine, incorporating the Mediterranean lifestyle and culture into our everyday lives. We don't make wines that are made to have an instant and powerful impact like tasting room wines; our wines are wines of finesse and elegance, and are made to be enjoyed with friends, family, and food.",
     }),
@@ -351,8 +383,16 @@ LO_2027 = [
         "offer": "Complimentary tasting at the tasting room, opening to the public soon",
         "bio": "Anaya Vineyards is the story of a third-generation farming family rooted in Lodi, California. Our family vineyards in the Clements Hills AVA represent generations of hard work, agricultural heritage, and a deep connection to the land. Founded by winemaker Gerardo Espinosa, Anaya Vineyards brings that legacy to life through small-production, low-intervention wines that stay true to the vineyard, the varietal, and the vintage. From fresh, vibrant Carbonic Tempranillo to classic European-style Cabernet Sauvignon, our wines bridge tradition and innovation. Above all, we create authentic, food-friendly wines meant to bring people together.",
     }),
-    lo_month("November", "Q4", "Heleje Wine Co.", "heleje", season="Holidays",
-             note="Submission form due December 10"),
+    lo_month("November", "Q4", "Heleje Wine Co.", "heleje", season="Holidays", details={
+        "website": [link("heleje.com", "https://heleje.com")],
+        "social": "@helejewineco",
+        "logo": [link("Logo Assets", "https://photos.app.goo.gl/h5WK8CHdrTqSFeqVA")],
+        "photos": [link("Marketing Photos", "https://photos.app.goo.gl/mDG2nTGfmX1XhBs39")],
+        "nn_wine": "2025 White Blend (70% Clairette Blanche, 30% Orange Muscat) &middot; 2026 Grenache Ros&eacute;",
+        "friday_wine": "2025 Counoise",
+        "offer": "20% off discount code for the Heleje web store",
+        "bio": "We are a small family run winery, working with grapes from our estate vineyards. We work with Mediterranean varieties, and practice minimal intervention winemaking using ambient yeasts.",
+    }),
     lo_month("December", "Q4", None, None,
              prog("Quarterly Wine Dinner", "Q4 Harney Lane &middot; Wednesday, December 8")),
 ]
