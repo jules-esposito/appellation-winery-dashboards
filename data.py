@@ -35,7 +35,7 @@ def hb_month(month, quarter, winery, slug, yappy, *extra, status=CONFIRMED, webs
 
 HB_2027 = [
     hb_month("January", "Q1", "Innumero Wines", "innumero", "January 7",
-             prog("Wine Dinner", "Thursday, January 28 &middot; Locked"),
+             prog("Quarterly Wine Dinner", "Q1 Innumero &middot; Thursday, January 28 &middot; Locked"),
              website=[link("innumerowines.com", "https://www.innumerowines.com")],
              note="Smaller production",
              details={
@@ -59,7 +59,7 @@ HB_2027 = [
     hb_month("March", "Q1", "Marine Layer Wines", "marine-layer", "March 4",
              note="Pigs and Pinot"),
     hb_month("April", "Q2", "CIRQ | CHEV", "michael-browne", "April 1",
-             prog("Wine Dinner", "Wednesday, April 14 &middot; <span class=\"tbd-text\">date proposed</span>", PENDING),
+             prog("Quarterly Wine Dinner", "Q2 CIRQ | CHEV &middot; <span class=\"tbd-text\">date pending</span>"),
              website=[link("cirq.com", "https://cirq.com"), link("chevwines.com", "https://chevwines.com")]),
     hb_month("May", "Q2", "Brandon Gregory Estate", "brandon-gregory", "May 6",
              website=[link("brandongregorywines.com", "https://www.brandongregorywines.com")],
@@ -78,7 +78,7 @@ HB_2027 = [
     hb_month("July", "Q3", "Silver Oak", "silver-oak", "July 1",
              website=[link("silveroak.com", "https://silveroak.com")]),
     hb_month("August", "Q3", "Bricoleur Vineyards", "bricoleur", "August 5",
-             prog("Wine Dinner", "Wednesday, August 18 &middot; <span class=\"tbd-text\">date proposed</span>", PENDING),
+             prog("Quarterly Wine Dinner", "Q3 Bricoleur &middot; <span class=\"tbd-text\">pending confirmation</span>", PENDING),
              website=[link("bricoleurvineyards.com", "https://bricoleurvineyards.com")],
              details={
                  "social": "@bricoleurvineyards",
@@ -112,7 +112,7 @@ HB_2027 = [
              }),
     hb_month("November", "Q4", "Rochioli Winery", "rochioli", "November 4"),
     hb_month("December", "Q4", "Grail by Dan Kosta", "kosta", "December 2",
-             prog("Wine Dinner", "Wednesday, December 15 &middot; <span class=\"tbd-text\">date proposed</span>", PENDING),
+             prog("Quarterly Wine Dinner", "Q4 Grail by Dan Kosta &middot; <span class=\"tbd-text\">pending confirmation</span>", PENDING),
              website=[link("grailbydankosta.com", "https://www.grailbydankosta.com")],
              details={
                  "social": "@dankostawines",
@@ -124,11 +124,11 @@ HB_2027 = [
              }),
 ]
 
-# Fallback only: assets/fw-status.js (Tess Housholder) replaces these with locked
-# dinners from the Trellis dataset "fwstatus" when the page runs on Trellis.
 HB_2027_DINNERS = [
-    {"q": "January", "winery": "Innumero Wines", "status": CONFIRMED, "label": "Thursday, January 28"},
-    {"q": "February", "winery": "The Setting Wines", "status": CONFIRMED, "label": "Wednesday, February 10 &middot; Atelier"},
+    {"q": "Q1", "winery": "Innumero Wines", "status": CONFIRMED, "label": "Thursday, January 28"},
+    {"q": "Q2", "winery": "CIRQ | CHEV", "status": CONFIRMED, "label": "April"},
+    {"q": "Q3", "winery": "Bricoleur Vineyards", "status": PENDING, "label": "August &middot; Pending"},
+    {"q": "Q4", "winery": "Grail by Dan Kosta", "status": PENDING, "label": "December &middot; Pending"},
 ]
 
 PENDING_YAPPY_HOST = "<span class=\"tbd-text\">host pending confirmation</span>"
@@ -375,12 +375,9 @@ PROPERTIES = {
         "recurring": ["Neighbor Night &middot; Wednesdays", "Friday Lobby Pours &middot; Weekly", "Yappy Hour &middot; First Thursday"],
         "form_url": "https://forms.clickup.com/9014048227/f/8cmexf3-4694/T38F7WBXB4CP6O7K2R",
         "schedule_path": "healdsburg/schedule",
-        "schedule_scripts": ["assets/fw-status.js?v=30"],
         "schedules": [
             {"year": 2027, "path": "healdsburg/schedule-2027", "range": "January&ndash;December 2027",
              "months": HB_2027, "dinners": HB_2027_DINNERS,
-             "dinner_title": "2027 Wine Dinners &middot; Confirmed", "dinner_id": "fws-dinners",
-             "dinner_note": "Wine dinners now run monthly with each Winery of the Month. Only dinners with a locked date are listed here; proposed dates show on each month&rsquo;s card.",
              "blurb": "Twelve months of featured wineries, Yappy Hour dates, and quarterly wine dinners."},
             {"year": 2026, "path": "healdsburg/schedule-2026", "range": "August&ndash;December 2026",
              "months": HB_2026, "dinners": HB_2026_DINNERS,
