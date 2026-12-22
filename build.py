@@ -29,9 +29,10 @@ def rel(page_dir, target):
     return up + target
 
 
-def page(page_dir, title, body, *, audience, gate=False):
+def page(page_dir, title, body, *, audience, gate=False, scripts=()):
     css = rel(page_dir, "assets/site.css")
     js = rel(page_dir, "assets/site.js")
+    extra = "".join(f'\n<script src="{rel(page_dir, x)}"></script>' for x in scripts)
     sb = '<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>\n' if gate else ""
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -46,7 +47,7 @@ def page(page_dir, title, body, *, audience, gate=False):
 </head>
 <body data-audience="{audience}">
 {body}
-{sb}<script src="{js}"></script>
+{sb}<script src="{js}"></script>{extra}
 </body>
 </html>
 """
@@ -175,6 +176,8 @@ def schedule_page(key, prop):
         <div class="q-winery{' tbd-name' if not dn['winery'] else ''}">{dn['winery'] or 'Not yet assigned'}</div>
         <span class="q-status {dn['status']}">{dn['label']}</span>
       </div>""" for dn in sched["dinners"])
+        dinner_note = f'  <p class="fws-dinners-note">{sched["dinner_note"]}</p>\n' if sched.get("dinner_note") else ""
+        dinner_id = f' id="{sched["dinner_id"]}"' if sched.get("dinner_id") else ""
         tabs.append((year, f'  <button class="tab-btn{active}" data-tab="{year}">{year}</button>'))
         panels.append(f"""<div id="tab-{year}" class="tab-panel{active}">
 <main>
@@ -187,8 +190,8 @@ def schedule_page(key, prop):
   <div class="month-grid">
 {cards}
   </div>
-  <h2 class="section-title"><span>{year} Quarterly Wine Dinners</span></h2>
-  <div class="dinner-grid">
+  <h2 class="section-title"><span>{sched.get('dinner_title') or f'{year} Quarterly Wine Dinners'}</span></h2>
+{dinner_note}  <div class="dinner-grid"{dinner_id}>
 {dinners}
   </div>
 </main>
@@ -222,7 +225,7 @@ def schedule_page(key, prop):
 </main>
 
 {footer(prop['footer'], 'Winery of the Month Program', 'Internal Use', f'Last updated {UPDATED}')}"""
-    return pd, page(pd, f"{prop['name']} &middot; Winery of the Month Schedule", body, audience="internal", gate=True)
+    return pd, page(pd, f"{prop['name']} &middot; Winery of the Month Schedule", body, audience="internal", gate=True, scripts=prop.get("schedule_scripts", ()))
 
 
 # --------------------------------------------------------------- partnership
