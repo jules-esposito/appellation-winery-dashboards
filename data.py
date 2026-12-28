@@ -311,7 +311,7 @@ LO_2027 = [
         "bio": "LangeTwins is a fifth-generation, family-owned and operated company located in Lodi, California. Named after identical twins, Brad and Randall, LangeTwins is committed to cultivating a lasting impact by ensuring our farm, our communities, and the agricultural way of life thrive. We craft our own high-quality, estate-grown, and certified sustainable wines that are authentic representations of the vineyards we&rsquo;ve worked so hard to preserve for generations to come.",
     }),
     lo_month("April", "Q2", "Intercoastal Vineyards", "intercoastal",
-             prog("Quarterly Wine Dinner", "Q2 Terre Rouge &middot; <span class=\"tbd-text\">date pending</span>"),
+             prog("Quarterly Wine Dinner", "Q2 Terre Rouge &middot; Wednesday, April 14"),
              details={
         "website": [link("intercoastalwine.com", "https://www.intercoastalwine.com")],
         "social": "@intercoastalvineyards &middot; @inlovewines",
