@@ -410,7 +410,7 @@ LO_2027 = [
         "offer": "20% off discount code for the Heleje web store",
         "bio": "We are a small family run winery, working with grapes from our estate vineyards. We work with Mediterranean varieties, and practice minimal intervention winemaking using ambient yeasts.",
     }),
-    lo_month("December", "Q4", None, None,
+    lo_month("December", "Q4", "Maley Brothers Vineyards", "maley-brothers",
              prog("Quarterly Wine Dinner", "Q4 Harney Lane &middot; Wednesday, December 8")),
 ]
 
